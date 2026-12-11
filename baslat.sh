@@ -7,6 +7,10 @@ ELEKTRON=$(command -v electron 2>/dev/null || true)
 if [ -z "$ELEKTRON" ] && [ -x "$HOME/.hermes/hermes-agent/node_modules/.bin/electron" ]; then
     ELEKTRON="$HOME/.hermes/hermes-agent/node_modules/.bin/electron"
 fi
+# Kokpit projesindeki electron ikilisi de kullanılabilir (06.12: tek kurulu electron burada)
+if [ -z "$ELEKTRON" ] && [ -x "$HOME/projeler/theia-spring-web/node_modules/.bin/electron" ]; then
+    ELEKTRON="$HOME/projeler/theia-spring-web/node_modules/.bin/electron"
+fi
 if [ -n "$ELEKTRON" ] && [ -x "$ELEKTRON" ]; then
     exec "$ELEKTRON" "$DIZIN" "$@"
 fi
